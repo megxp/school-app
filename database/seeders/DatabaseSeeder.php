@@ -13,11 +13,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Seed required reference data first
+        $this->call([
+            RoleSeeder::class,
+            AdminSeeder::class,
+        ]);
 
+        // Then create a sample user (roles now exist for the factory)
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
     }
 }
