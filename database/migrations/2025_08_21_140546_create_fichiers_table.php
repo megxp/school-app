@@ -11,14 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('frais_scolaires', function (Blueprint $table) {
-    $table->id();
-    $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-    $table->string('annee');             // ex: 2024-2025
-    $table->decimal('montant_total', 10, 2);
-    $table->timestamps();
-});
-
+        Schema::create('fichiers', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('matiere_id')->constrained()->cascadeOnDelete();
+            $table->string('nom_original');
+            $table->string('chemin');
+            $table->integer('taille'); // taille en bytes
+            $table->string('type_mime')->nullable();
+            $table->timestamps();
+        });
     }
 
     /**

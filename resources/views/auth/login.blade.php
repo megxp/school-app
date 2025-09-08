@@ -1,35 +1,74 @@
-@extends('base')
-@section('title', 'Login')
-
+@extends('layouts.auth')
+@section('title', 'Connexion - École')
 
 @section('content')
-    <h1>Login</h1>
+    <div class="auth-header">
+        <div class="school-logo">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h1>Bienvenue</h1>
+        <p class="subtitle">Connectez-vous à votre espace scolaire</p>
+    </div>
+    
+    <div class="auth-body">
+        @if(session('success'))
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle me-2"></i>{{ session('success') }}
+            </div>
+        @endif
 
-    <div class="card">
-        <div class="card-body">
-            <form action="{{ route('login.submit')}}" method="post" class="vstack gap-3" >
+        @if(session('error'))
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle me-2"></i>{{ session('error') }}
+            </div>
+        @endif
 
+        @if($errors->any())
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                @foreach($errors->all() as $error)
+                    {{ $error }}
+                @endforeach
+            </div>
+        @endif
 
-                @csrf
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" name="email" id="email" class="form-control" required value="{{ old('email') }}">
-                    @error('email')
-                        <div class="alert alert-danger"></div>{{ $message }}</div>
-                    @enderror
-                </div>
+        <form action="{{ route('login.post') }}" method="post">
+            @csrf
+            
+            <div class="form-floating">
+                <input type="email" 
+                       name="email" 
+                       id="email" 
+                       class="form-control @error('email') is-invalid @enderror" 
+                       placeholder="votre.email@ecole.com"
+                       value="{{ old('email') }}" 
+                       required>
+                <label for="email">
+                    <i class="fas fa-envelope me-2"></i>Adresse email
+                </label>
+            </div>
 
-                <div class="form-group">
-                    <label for="password">Mot de passe</label>
-                    <input type="password" name="password" id="password" class="form-control" required>
-                    @error('password')
-                        <div class="alert alert-danger"></div>{{ $message }}</div>
-                    @enderror
-                </div>
+            <div class="form-floating">
+                <input type="password" 
+                       name="password" 
+                       id="password" 
+                       class="form-control @error('password') is-invalid @enderror" 
+                       placeholder="Mot de passe"
+                       required>
+                <label for="password">
+                    <i class="fas fa-lock me-2"></i>Mot de passe
+                </label>
+            </div>
 
-                <button class="btn btn-primary">Se connecter</button>
-
-            </form>
+            <button type="submit" class="btn btn-primary btn-login">
+                <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+            </button>
+        </form>
+        
+        <div class="text-center">
+            <a href="{{ route('password.forgot') }}" class="btn-forgot">
+                <i class="fas fa-key me-1"></i>Mot de passe oublié ?
+            </a>
         </div>
     </div>
 @endsection

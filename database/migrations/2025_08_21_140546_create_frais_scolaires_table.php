@@ -11,16 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('fichiers', function (Blueprint $table) {
-    $table->id();
-    $table->foreignId('user_id')->constrained()->cascadeOnDelete(); // uploader
-    $table->foreignId('matiere_id')->constrained()->cascadeOnDelete();
-    $table->string('nom_original');
-    $table->string('chemin');        // storage path (public)
-    $table->unsignedBigInteger('taille')->nullable();
-    $table->timestamps();
-});
-
+        Schema::create('frais_scolarites', function (Blueprint $table) {
+            $table->id();
+            $table->string('libelle');
+            $table->decimal('montant', 12, 2);
+            $table->string('annee_scolaire');
+            $table->string('trimestre')->nullable();
+            $table->timestamps();
+        });
     }
 
     /**
@@ -28,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('frais_scolaires');
+        Schema::dropIfExists('frais_scolarites');
     }
 };

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Paiement;
-use App\Models\FraisScolaire;
+use App\Models\FraisScolarite;
 
 class ComptabiliteController extends Controller
 {
@@ -11,7 +11,7 @@ class ComptabiliteController extends Controller
     {
         $userId = auth()->id();
 
-        $frais = FraisScolaire::where('user_id', $userId)
+        $frais = FraisScolarite::where('user_id', $userId)
             ->orderByDesc('annee')->first();
 
         $totalDu   = $frais?->montant_total ?? 0;

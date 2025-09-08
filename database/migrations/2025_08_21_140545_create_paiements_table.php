@@ -12,15 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('paiements', function (Blueprint $table) {
-    $table->id();
-    $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-    $table->decimal('montant', 10, 2);
-    $table->date('paid_at')->nullable();
-    $table->string('reference')->nullable();
-    $table->string('moyen')->nullable(); // cash, virement, etc.
-    $table->timestamps();
-});
-
+            $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->unsignedBigInteger('frais_scolarite_id')->nullable();
+            $table->decimal('montant', 12, 2);
+            $table->date('date');
+            $table->string('reference')->nullable();
+            $table->string('moyen_paiement')->nullable();
+            $table->string('statut')->default('payé');
+            $table->timestamps();
+        });
     }
 
     /**

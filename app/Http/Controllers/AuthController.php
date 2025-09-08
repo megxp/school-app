@@ -10,27 +10,34 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    public function login(){
-        
+    public function showLoginForm()
+    {
         return view('auth.login');
     }
-    
-    
 
     public function doLogin(LoginRequest $request)
     {
         $credentials = $request->validated();
-        if(Auth::attempt($credentials)){
-            $request->session()->regenerate();
+        
+        // Tenter la connexion
+        if (Auth::attempt($credentials)) {
+            // Connexion réussie - rediriger
             return redirect()->route('dashboard');
         }
-        // Handle the login logic here
-        return to_route('login')->withErrors([
-            'email' => 'The provided credentials do not match our records.',
-        ]);
+        
+        // Échec de connexion
+        return back()->withErrors([
+            'email' => 'Les identifiants fournis ne correspondent pas à nos enregistrements.',
+        ])->withInput($request->only('email'));
     }
 
-    
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
+        return redirect()->route('login');
+    }
 }
 
